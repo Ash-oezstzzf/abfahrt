@@ -5,6 +5,8 @@ export const IT: Record<TranslationKey, string> = {
   'nav.home': 'Ricerca',
   'nav.language': 'Lingua',
   'nav.skip': 'Vai al contenuto',
+  'theme.toDark': 'Passa al tema scuro',
+  'theme.toLight': 'Passa al tema chiaro',
   'title.home': 'Abfahrt: partenze in tempo reale in tutta la Svizzera',
   'title.station': 'Partenze in tempo reale',
   'title.notFound': 'Pagina non trovata',

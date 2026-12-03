@@ -3,6 +3,8 @@ export const EN = {
   'nav.home': 'Search',
   'nav.language': 'Language',
   'nav.skip': 'Skip to content',
+  'theme.toDark': 'Switch to dark theme',
+  'theme.toLight': 'Switch to light theme',
   'title.home': 'Abfahrt: live departures across Switzerland',
   'title.station': 'Live departures',
   'title.notFound': 'Page not found',
