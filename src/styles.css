@@ -22,8 +22,10 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
+  overflow-x: clip;
   margin: 0;
   background: var(--paper);
   color: var(--ink);
@@ -47,8 +49,8 @@ button, input, select { font: inherit; }
 .brand-mark { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 6px; background: var(--accent-bg); color: #fff; font-size: 0.9rem; }
 .lang-picker select { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 8px; padding: 0.3rem 0.5rem; }
 .lang-picker option { color: var(--ink); }
-main { max-width: 1040px; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 3rem; outline: none; }
-.site-footer { border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.875rem; padding: 1.25rem clamp(1rem, 4vw, 2.5rem); max-width: 1040px; margin: 0 auto; }
+main { max-width: 1200px; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 3rem; outline: none; }
+.site-footer { border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.875rem; padding: 1.25rem clamp(1rem, 4vw, 2.5rem); max-width: 1200px; margin: 0 auto; }
 .site-footer p { margin: 0.25rem 0; }
 
 /* Shared bits */
@@ -115,7 +117,7 @@ button:disabled { opacity: 0.6; cursor: default; }
 .board th { text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #b9c0cc; padding: 0.6rem 1rem; border-bottom: 1px solid var(--board-line); }
 .board td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--board-line); vertical-align: middle; }
 .board tr:last-child td { border-bottom: 0; }
-.board .time { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 1.15rem; color: var(--board-time); font-weight: 700; }
+.board .time { white-space: nowrap; font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 1.15rem; color: var(--board-time); font-weight: 700; }
 .board .towards { font-weight: 500; }
 .board .num { text-align: right; white-space: nowrap; }
 .board tr.soon .num { color: #7ee2a8; font-weight: 700; }
@@ -128,9 +130,6 @@ button:disabled { opacity: 0.6; cursor: default; }
 .live-map { height: min(70vh, 640px); border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); }
 
 /* Swiss board extras */
-.station-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
-.station-card { min-height: 0; padding: 0.9rem 1.1rem; }
-.station-card .city-name { font-size: 1.05rem; }
 .stop-row .stop-name { align-self: center; }
 .board .delay { display: inline-block; margin-left: 0.35rem; font-size: 0.85rem; color: #ff8a80; font-weight: 700; }
 .board .platform { font-weight: 600; white-space: nowrap; }
@@ -143,7 +142,51 @@ button:disabled { opacity: 0.6; cursor: default; }
 .vehicle-label { background: rgba(17, 22, 31, 0.85); color: #fff; border: 0; box-shadow: none; font-weight: 700; font-size: 0.75rem; padding: 0 0.3rem; }
 .vehicle-label::before { display: none; }
 
+/* Home: hero band with the Alps, live sample board, stations, features */
+.hero-band { position: relative; margin: -1.5rem calc(50% - 50vw) 2rem; padding: 2.75rem calc(50vw - 50%) 0; background: radial-gradient(1200px 400px at 80% -10%, #2c3d57 0%, transparent 60%), linear-gradient(180deg, #17202c 0%, #1d2a3b 100%); color: #fff; overflow: hidden; }
+.hero-inner { position: relative; z-index: 1; max-width: 46rem; padding-bottom: 7.5rem; }
+.hero-band h1 { color: #fff; font-size: clamp(1.9rem, 4.5vw, 3rem); }
+.hero-band .lead { color: #c9d1dd; font-size: 1.05rem; margin-bottom: 1.5rem; }
+.eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 0 0.75rem; padding: 0.25rem 0.75rem; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; font-size: 0.85rem; color: #e8ecf2; }
+.hero-band .search-panel { color: var(--ink); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35); border: 0; }
+.hero-band .notice { color: var(--ink); }
+.alps { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 220px; display: block; }
+.alps-far { fill: #2a3a52; }
+.alps-snow { fill: #e9eef5; opacity: 0.9; }
+.alps-near { fill: #22314a; }
+.alps-rail { fill: none; stroke: #e30613; stroke-width: 3; }
+.alps-sleepers { fill: none; stroke: #8b97a8; stroke-width: 7; stroke-dasharray: 2 12; opacity: 0.55; }
+.results { margin-bottom: 2rem; }
+.home-grid { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); margin-bottom: 2.5rem; }
+@media (min-width: 900px) { .home-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.panel-head h2 { display: inline-flex; align-items: center; gap: 0.5rem; }
+.panel-head a { font-weight: 600; white-space: nowrap; }
+.board-compact td { padding: 0.5rem 1rem; }
+.board-compact .time { font-size: 1rem; }
+.station-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.station-card { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.8rem 0.95rem; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent-bg); border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 600; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.station-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.canton { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; color: var(--ink-soft); background: #eee8de; border-radius: 4px; padding: 0.1rem 0.35rem; }
+.features { margin-bottom: 1rem; }
+.feature-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.feature { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem 1.3rem; box-shadow: var(--shadow); }
+.feature h3 { margin: 0.6rem 0 0.35rem; font-size: 1.05rem; }
+.feature p { margin: 0; color: var(--ink-soft); font-size: 0.93rem; }
+.feature-icon { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 10px; background: #fdeceb; font-size: 1.2rem; }
+
+/* Station: board and map side by side on wide screens */
+.station-layout { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
+.map-col .map-section { margin-top: 0; }
+@media (min-width: 1100px) {
+  .station-layout { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
+  .map-col { position: sticky; top: 1rem; }
+  .map-col .live-map { height: calc(100vh - 15rem); min-height: 420px; }
+}
+
 @media (max-width: 560px) {
+  .hero-inner { padding-bottom: 5rem; }
+  .alps { height: 140px; }
   .board th, .board td { padding: 0.55rem 0.6rem; }
   .board .time { font-size: 1rem; }
 }

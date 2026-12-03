@@ -36,7 +36,8 @@ interface Vehicle {
       }
     }
 
-    @if (live().value; as b) {
+    @let b = live().value;
+    @if (b) {
       @if (!b.station) {
         <p class="notice">{{ i18n.t('board.unknown') }} <a routerLink="/">{{ i18n.t('notFound.back') }}</a></p>
       } @else {
@@ -54,10 +55,16 @@ interface Vehicle {
             }
           </div>
         }
+      }
+    }
 
+    <!-- The map element stays in the page (hidden until there is a station) so Leaflet is created once. -->
+    <div class="station-layout" [hidden]="!b?.station">
+      <div class="board-col">
+        @if (b?.station; as station) {
         <div class="board">
           <table>
-            <caption class="sr-only">{{ i18n.t('board.caption', { station: b.station.name }) }}</caption>
+            <caption class="sr-only">{{ i18n.t('board.caption', { station: station.name }) }}</caption>
             <thead>
               <tr>
                 <th scope="col">{{ i18n.t('board.time') }}</th>
@@ -111,7 +118,10 @@ interface Vehicle {
             {{ i18n.t('board.updated', { time: i18n.clockSeconds(live().at) }) }} · {{ i18n.t('board.refresh') }}
           }
         </p>
-
+        }
+      </div>
+      <aside class="map-col">
+        @if (b?.station) {
         <section class="map-section" aria-labelledby="map-heading">
           <h2 id="map-heading">{{ i18n.t('map.heading') }}</h2>
           <p class="hint">{{ i18n.t('map.note') }}</p>
@@ -119,10 +129,10 @@ interface Vehicle {
             @if (recent().status === 'loading') { {{ i18n.t('map.loading') }} } @else { {{ i18n.t('map.count', { count: vehicles().length }) }} }
           </p>
         </section>
-      }
-    }
-    <!-- The map element stays in the page (hidden until there is a station) so Leaflet is created once. -->
-    <div #map class="live-map" role="region" [attr.aria-label]="i18n.t('map.label')" [hidden]="!live().value?.station"></div>
+        }
+        <div #map class="live-map" role="region" [attr.aria-label]="i18n.t('map.label')"></div>
+      </aside>
+    </div>
   `
 })
 export class StationPage {
