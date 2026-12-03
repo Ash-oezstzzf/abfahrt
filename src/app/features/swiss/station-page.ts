@@ -179,7 +179,9 @@ export class StationPage {
 
   constructor() {
     afterNextRender(async () => {
-      const L = await import('leaflet');
+      // Leaflet is CommonJS: production builds put its API on the default export, the dev server on the module itself.
+      const module = await import('leaflet');
+      const L = ((module as unknown as { default?: typeof Leaflet }).default ?? module) as typeof Leaflet;
       this.leaflet = L;
       this.map = L.map(this.mapEl().nativeElement, { preferCanvas: true, center: [46.8, 8.2], zoom: 8 });
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
