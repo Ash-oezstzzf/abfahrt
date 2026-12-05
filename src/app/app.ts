@@ -11,9 +11,9 @@ import { ThemeService } from './core/theme.service';
     <a class="skip-link" href="#main">{{ i18n.t('nav.skip') }}</a>
     <!-- Soft glows and a faint grid behind every page; they drift slowly as you scroll. -->
     <div class="backdrop" aria-hidden="true">
-      <div class="orb orb-red"></div>
+      <div class="orb orb-aqua"></div>
       <div class="orb orb-blue"></div>
-      <div class="orb orb-green"></div>
+      <div class="orb orb-sea"></div>
       <div class="grid-layer"></div>
     </div>
     <header class="site-header">
