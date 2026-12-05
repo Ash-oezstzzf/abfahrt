@@ -62,7 +62,7 @@ interface Vehicle {
     <div class="station-layout" [hidden]="!b?.station">
       <div class="board-col">
         @if (b?.station; as station) {
-        <div class="board">
+        <div class="board" tabindex="0" role="region" [attr.aria-label]="i18n.t('board.caption', { station: station.name })">
           <table>
             <caption class="sr-only">{{ i18n.t('board.caption', { station: station.name }) }}</caption>
             <thead>

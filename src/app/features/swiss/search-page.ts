@@ -114,7 +114,7 @@ const LOADING: PollState<SwissBoard> = { status: 'loading', value: null, at: 0 }
             <h2 id="now-heading"><span class="live-dot" aria-hidden="true"></span> {{ i18n.t('home.nowAt', { station: featured.name }) }}</h2>
             <a [routerLink]="['/station', featured.id]">{{ i18n.t('home.fullBoard') }} →</a>
           </div>
-          <div class="board board-compact">
+          <div class="board board-compact" tabindex="0" role="region" [attr.aria-label]="i18n.t('board.caption', { station: featured.name })">
             <table>
               <caption class="sr-only">{{ i18n.t('board.caption', { station: featured.name }) }}</caption>
               <thead>
