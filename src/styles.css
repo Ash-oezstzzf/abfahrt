@@ -117,7 +117,7 @@ button:disabled { opacity: 0.6; cursor: default; }
 .live-link { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; font-weight: 600; }
 
 /* Home */
-.city-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.city-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); }
 .city-card { display: flex; flex-direction: column; gap: 0.3rem; min-height: 9.5rem; padding: 1.1rem 1.2rem; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; transition: transform 0.15s ease, border-color 0.15s ease; }
 .city-card:hover { transform: translateY(-2px); border-color: var(--accent-bg); }
 .city-name { font-size: 1.25rem; font-weight: 700; }
@@ -143,7 +143,7 @@ button:disabled { opacity: 0.6; cursor: default; }
 .stop-row-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 0.2rem; font-size: 0.85rem; color: var(--ink-soft); }
 .stop-routes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .feeds { margin-top: 2.5rem; }
-.feed-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.feed-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
 .feed-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1rem; font-size: 0.92rem; }
 .feed-card p { margin: 0.3rem 0; }
 .feed-title { display: flex; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
@@ -205,12 +205,12 @@ button:disabled { opacity: 0.6; cursor: default; }
 .panel-head a { font-weight: 600; white-space: nowrap; }
 .board-compact td { padding: 0.5rem 1rem; }
 .board-compact .time { font-size: 1rem; }
-.station-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.station-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); }
 .station-card { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.8rem 0.95rem; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent-bg); border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 600; transition: transform 0.15s ease, box-shadow 0.15s ease; }
 .station-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .canton { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; color: var(--ink-soft); background: var(--badge-bg); border-radius: 4px; padding: 0.1rem 0.35rem; }
 .features { margin-bottom: 1rem; }
-.feature-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.feature-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
 .feature { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem 1.3rem; box-shadow: var(--shadow); }
 .feature h3 { margin: 0.6rem 0 0.35rem; font-size: 1.05rem; }
 .feature p { margin: 0; color: var(--ink-soft); font-size: 0.93rem; }
@@ -359,3 +359,15 @@ html { scroll-padding-top: calc(var(--header-h) + 1.5rem); }
   .site-header { top: 0.5rem; margin-top: 0.5rem; padding-left: 0.85rem; }
   .hero-band { margin-top: calc(-1.5rem - var(--header-h) - 0.5rem); padding-top: calc(2rem + var(--header-h) + 0.5rem); }
 }
+
+/* Very narrow screens (a folded phone, or a phone zoomed to 200%): the header wraps instead of pushing
+   the page sideways, stops floating so it doesn't fill the screen, and the hero no longer slides under it. */
+@media (max-width: 320px) {
+  .site-header { flex-wrap: wrap; position: relative; top: 0; }
+  .hero-band { margin-top: 0; padding-top: 2rem; }
+}
+.search-row input { min-width: 0; flex-basis: min(16rem, 100%); }
+.live-toolbar input { min-width: min(16rem, 100%); }
+.live-toolbar label { max-width: 100%; }
+/* Links that stand on their own are at least 24px tall to tap (WCAG 2.5.8). */
+.crumbs a, .site-footer a { display: inline-block; padding-block: 3px; }
