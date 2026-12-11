@@ -1,0 +1,69 @@
+{
+  "siteUrl": "https://ash-oezstzzf.github.io/abfahrt/",
+  "siteName": "Abfahrt",
+  "locale": "en_GB",
+  "image": "og-image.png",
+  "imageAlt": "Abfahrt home page: live departures across Switzerland, with a station search over an alpine skyline",
+  "pages": [
+    {
+      "path": "",
+      "title": "Abfahrt: live departures across Switzerland",
+      "description": "Live departures for every train, tram, bus and boat stop in Switzerland, with delays, platform changes and estimated vehicle positions."
+    },
+    {
+      "path": "station/8503000",
+      "title": "Zürich HB: live departures · Abfahrt",
+      "description": "Live departures from Zürich HB: every train, tram and bus in the next hour, with delays, platform changes and cancellations."
+    },
+    {
+      "path": "station/8507000",
+      "title": "Bern: live departures · Abfahrt",
+      "description": "Live departures from Bern: every train, tram and bus in the next hour, with delays, platform changes and cancellations."
+    },
+    {
+      "path": "station/8500010",
+      "title": "Basel SBB: live departures · Abfahrt",
+      "description": "Live departures from Basel SBB: every train, tram and bus in the next hour, with delays, platform changes and cancellations."
+    },
+    {
+      "path": "station/8501008",
+      "title": "Genève: live departures · Abfahrt",
+      "description": "Live departures from Genève: every train, tram and bus in the next hour, with delays, platform changes and cancellations."
+    },
+    {
+      "path": "station/8501120",
+      "title": "Lausanne: live departures · Abfahrt",
+      "description": "Live departures from Lausanne: every train, tram and bus in the next hour, with delays, platform changes and cancellations."
+    },
+    {
+      "path": "station/8505000",
+      "title": "Luzern: live departures · Abfahrt",
+      "description": "Live departures from Luzern: every train, tram and bus in the next hour, with delays, platform changes and cancellations."
+    },
+    {
+      "path": "station/8505300",
+      "title": "Lugano: live departures · Abfahrt",
+      "description": "Live departures from Lugano: every train, tram and bus in the next hour, with delays, platform changes and cancellations."
+    },
+    {
+      "path": "station/8506000",
+      "title": "Winterthur: live departures · Abfahrt",
+      "description": "Live departures from Winterthur: every train, tram and bus in the next hour, with delays, platform changes and cancellations."
+    },
+    {
+      "path": "station/8506302",
+      "title": "St. Gallen: live departures · Abfahrt",
+      "description": "Live departures from St. Gallen: every train, tram and bus in the next hour, with delays, platform changes and cancellations."
+    },
+    {
+      "path": "station/8509000",
+      "title": "Chur: live departures · Abfahrt",
+      "description": "Live departures from Chur: every train, tram and bus in the next hour, with delays, platform changes and cancellations."
+    }
+  ],
+  "fallback": {
+    "path": "",
+    "title": "Live departures · Abfahrt",
+    "description": "Live departures for every train, tram, bus and boat stop in Switzerland, with delays, platform changes and estimated vehicle positions."
+  }
+}
