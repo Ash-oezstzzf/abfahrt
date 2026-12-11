@@ -10,6 +10,6 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideHttpClient(withFetch()),
     provideRouter(routes, withComponentInputBinding(), withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }), withViewTransitions({ skipInitialTransition: true }), withNavigationErrorHandler(reloadOnStaleChunk)),
-    { provide: TitleStrategy, useClass: TranslatedTitleStrategy }
+    { provide: TitleStrategy, useExisting: TranslatedTitleStrategy }
   ]
 };

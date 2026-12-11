@@ -6,6 +6,7 @@ import { Router, RouterLink } from '@angular/router';
 import type * as Leaflet from 'leaflet';
 import { map, switchMap, timer } from 'rxjs';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { TranslatedTitleStrategy } from '../../core/i18n/translated-title.strategy';
 import { EstimatedPosition, estimatePosition } from './estimate';
 import { PollState, SwissBoard, SwissDeparture, SwissKind, SwissTransport } from './swiss-api';
 import { KIND_COLOURS, LineBadge, kindKey } from './swiss-ui';
@@ -139,6 +140,7 @@ export class StationPage {
   protected readonly i18n = inject(I18nService);
   private readonly api = inject(SwissTransport);
   private readonly router = inject(Router);
+  private readonly titles = inject(TranslatedTitleStrategy);
   private readonly mapEl = viewChild.required<ElementRef<HTMLElement>>('map');
   private readonly destroyRef = inject(DestroyRef);
 
@@ -220,6 +222,8 @@ export class StationPage {
       this.drawLines();
     });
     effect(() => this.drawVehicles(this.vehicles()));
+    // The tab (and a bookmark) names the station once it is known.
+    effect(() => this.titles.setSubject(this.live().value?.station?.name ?? null));
     this.destroyRef.onDestroy(() => this.map?.remove());
   }
 
