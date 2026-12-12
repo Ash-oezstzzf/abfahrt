@@ -26,6 +26,17 @@ jobs:
       - run: npm ci
       - name: Unit tests
         run: npx ng test --watch=false
+      - name: End-to-end, phone-size and accessibility tests
+        run: |
+          npx ng build
+          npx playwright install --with-deps chromium
+          npx playwright test
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results
+          retention-days: 7
       - name: Build for GitHub Pages
         run: npx ng build --base-href /abfahrt/
       - name: One HTML file per page (home, popular stations) with its own title and link preview; 404.html for the rest

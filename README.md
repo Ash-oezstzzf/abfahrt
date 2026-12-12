@@ -13,6 +13,7 @@ Live departures for every train, tram, bus and boat stop in Switzerland, in Engl
 - Translations without a library: the language is a signal and every text updates when it changes.
 - Every field from the API is type-checked and length-capped before use. Popup text is set as text, never as HTML.
 - Unit tests with Vitest (`npm test`): API parsing, Swiss time handling, position estimates, translations.
+- End-to-end tests with Playwright (`npm run e2e`) against the production build, with the timetable API answered from fixtures: search, live board, type filter, errors, language switch, axe WCAG 2.2 AA checks in both themes, and six phone sizes down to a phone zoomed to 200%.
 
 ## Data
 
@@ -24,5 +25,6 @@ Timetable and real-time data from [transport.opendata.ch](https://transport.open
 npm install
 npm start          # http://localhost:4200
 npm test
+npm run e2e        # uses the installed Edge locally; CI installs Chromium
 npm run build      # output in dist/abfahrt
 ```
